@@ -1,0 +1,58 @@
+// Reset simples
+* { box-sizing: border-box; }
+:root {
+  --bg: #0f0f10;
+  --card: #151517;
+  --text: #e9e9f1;
+  --muted: #a0a0b8;
+  --primary: #7c4dff;
+  --danger: #ff4d6d;
+  --border: #27272a;
+  --shadow: 0 10px 30px rgba(0,0,0,0.35);
+}
+html, body, #root { height: 100%; }
+body { margin: 0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji"; }
+body { background: #0b0b0c; color: #111; }
+.dark body, .dark { background: var(--bg); color: var(--text); }
+
+.container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+.topbar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.topbar h1 { font-size: 28px; margin: 0; }
+.actions { display: flex; gap: 8px; }
+
+button, input, textarea, select {
+  background: #fff; color: #111; border: 1px solid #ddd; padding: 10px 12px; border-radius: 10px; font-size: 14px;
+}
+.dark button, .dark input, .dark textarea, .dark select {
+  background: var(--card); color: var(--text); border: 1px solid var(--border);
+}
+
+button { cursor: pointer; box-shadow: var(--shadow); }
+button:hover { opacity: 0.95; }
+button.outline { background: transparent; }
+button.danger { background: var(--danger); color: white; border-color: transparent; }
+
+.card {
+  background: white; border-radius: 18px; padding: 16px; box-shadow: var(--shadow); border: 1px solid #eee; margin-bottom: 16px;
+}
+.dark .card { background: var(--card); border-color: var(--border); }
+
+.grid { display: grid; gap: 16px; grid-template-columns: 1fr 2fr; }
+@media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+
+.form { display: grid; gap: 10px; }
+.grid-2 { grid-template-columns: 1fr 1fr; }
+.grid-2 > * { width: 100%; }
+@media (max-width: 700px) { .grid-2 { grid-template-columns: 1fr; } }
+
+.badge { margin-left: 8px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+
+.tasks { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+.tasks li { border: 1px solid var(--border); border-radius: 14px; padding: 12px; }
+.tasks li.done { opacity: 0.7; }
+.tasks .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tasks strong { font-size: 16px; }
+.error { color: #ff6b6b; }
+.auth { display: grid; place-items: center; height: 100dvh; }
+.auth-card { width: 100%; max-width: 420px; }
+.auth-card form { display: grid; gap: 10px; margin: 12px 0; }
